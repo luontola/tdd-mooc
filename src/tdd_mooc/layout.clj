@@ -56,7 +56,7 @@
 (defn footer []
   (h/html [:footer
            [:div "This course was brought to you by "
-            [:a {:href "https://twitter.com/EskoLuontola"} "Esko Luontola"]
+            [:a {:href "https://www.luontola.fi/"} "Esko Luontola"]
             " and "
             [:a {:href "https://nitor.com/"} "Nitor"]
             "."]

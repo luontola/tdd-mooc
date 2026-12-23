@@ -1,7 +1,7 @@
 # [TDD MOOC](https://tdd.mooc.fi): Course material
 
 The source code for the website of [TDD MOOC](https://tdd.mooc.fi) at the University of Helsinki, brought to you
-by [Esko Luontola](https://twitter.com/EskoLuontola) and [Nitor](https://nitor.com/). The course material is in the
+by [Esko Luontola](https://www.luontola.fi/) and [Nitor](https://nitor.com/). The course material is in the
 `data` directory.
 
 ## Contributing to the content
