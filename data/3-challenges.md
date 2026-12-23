@@ -147,35 +147,39 @@ Note: If the test process is killed or there are file locks, the teardown may no
 
 The database is a global variable which persists between test executions.
 
-Make it easy to run the tests locally. [Docker Compose](https://docs.docker.com/compose/) makes it easy to start up a database without needing to install it. For cloud-only databases, using a development instance in the cloud is necessary. If more than one person (or process) uses the same database, then care must be taken to isolate the tests from parallel test runs.
+Database tests have multiple concerns and tradeoffs:
+- Test data management: setting up the state before a test, and cleaning it up
+- Speed: databases are slower than keeping all data in memory
+- Confidence: how well the tests represent real use (often a tradeoff with speed)
+- Isolation: avoiding side effects between tests, both serially and in parallel
 
-Usually tests create the database schema on test setup, and remove it on teardown. Another style is to remove and recreate the schema on test setup, which makes it the responsibility of the next test to clean up what the previous test produced. Clean-before allows peeking the data after a test run, but you would still need to focus run a single test, so commenting out the teardown or using a sleep gives the same effect with the clean-after approach. (Mom always told to clean up after yourself.)
+Make it easy to run the tests locally. For example, you could use [Docker Compose](https://docs.docker.com/compose/) to easily start up a database without needing to install it. For cloud-only databases, using a development instance in the cloud is necessary. If the cloud instance is shared between multiple developers, extra care with isolation is needed.
 
-In focused integration tests, it may be possible to run each test in a rollback-only transaction. This should make tests faster by avoiding the need to recreate the database schema for each test. If more than one thread is involved or the SUT is complex, this strategy is usually not possible.
+Usually tests create the database schema on test setup, and remove it on teardown. Another style is to remove and recreate the schema on test setup, which makes it the responsibility of the next test to clean up what the previous test produced. Also consider that if the test process is killed (e.g. if a test got stuck in an infinite loop), the cleanup code might not run, so following test runs will need to recover from it.
+
+In focused integration tests, it may be possible to run each test in a rollback-only transaction. This should make tests faster by avoiding the need to recreate the database schema for each test. If more than one thread is involved or the SUT is complex, this strategy may not be possible.
 
 Tests may create their own test data, or there may be a shared set of test data in the database. The former makes tests more understandable and decoupled from each other. The latter can be used for also testing database migrations.
 
 The test schema name may be hard-coded or unique. Unique names for each test make it possible to run tests in parallel. If the test process is killed, test teardown is never executed, so the tests should automatically remove stale test schemas (especially if using a shared long-running database instead of a local container/VM), or you will eventually learn the database's soft and hard limits.
 
-*Never run tests against a production database.* One safeguard is for the tests to only connect to a database whose name starts with "test".
+*Never run tests against a production database.* One safeguard could be for the tests to only connect to a database whose name starts with "test". You wouldn't want the tests to drop a production database just because of having the wrong AWS profile active.
 
-Database tests can be made faster by [disabling fsync or using a RAM disk](https://pythonspeed.com/articles/faster-db-tests/).
+Prefer testing with the same database engine and version as is used in production. That improves the confidence that the tests are testing the right thing, and that they will find issues that would happen in production.
 
+Sometimes it's possible to use an in-memory fake implementation (e.g. hashmap) instead of a real database. It will make the tests much faster, but will require maintaining two parallel implementations - the real and the fake persistence layer. It works in simple cases, but gets harder the more database code there is. Even when using [contract tests](https://blog.thecodewhisperer.com/permalink/getting-started-with-contract-tests) to make the implementations functionally equivalent, a fake database is a leaky abstraction with non-obvious differences (transactions, foreign key constraints etc.).
 
-### Dead ends
+Mocks are easier to get started with than a fake database, but they duplicate the information of how the database layer works into every test, creating a maintenance nightmare. They give far less confidence of testing the right thing. They may be handy in limited cases, for example testing how the application reacts to database errors that would be otherwise difficult to trigger in a test.  
 
-You *could* replace the database with an in-memory fake implementation for tests (e.g. hashmap). It will make the tests faster, but will require maintaining two parallel implementations - the real and the fake persistence layer. It works in simple cases, but gets harder the more database code there is. Even when using [contract tests](https://blog.thecodewhisperer.com/permalink/getting-started-with-contract-tests) to make the implementations functionally equivalent, they will be leaky abstractions with non-obvious differences (transactions, foreign key constraints etc.). It's better to decouple business logic from persistence: you won't need to fake dependencies if you have no dependencies.[¹](https://imgflip.com/i/5kxd8x)
+The ultimate technique for faster tests is an architecture that decouples business logic from persistence: You won't need to fake dependencies if you have no dependencies.[¹](https://imgflip.com/i/5kxd8x) One such option is [event sourcing](https://medium.com/@alxkm/event-sourcing-explained-benefits-challenges-and-use-cases-d889dc96fc18). 
 
-Some people use an embedded in-memory database in tests and a different database in production, for example HSQLDB vs PostgreSQL. This is a road to madness. Even if SQL is a standard,[²](https://xkcd.com/927/) each implementation is different, so you will anyways need to run the tests against both databases. It might avoid having to install a database and the data will be removed after the test process exits, but nowadays `docker compose up -d db` is easy and even with an in-memory database you will need to handle isolation between test cases. Speed is not an argument either; a PostgreSQL which is already running is faster than a HSQLDB that needs to start every test run, not to speak of runtime performance. Most importantly, you would be limited to a subset of SQL that works on both databases, or you will need to maintain alternative versions of the queries; you would miss out on useful database-specific features such as [triggers/stored procedures](https://www.postgresql.org/docs/13/plpgsql-trigger.html) and [range types](https://medium.com/pyankit/postgres-range-types-are-dope-ca18923f3d46). Summa summarum, use the same technology in tests as in production.
-
-You just saved 5+ years of experimenting.
+Database tests can also be made faster by [disabling fsync or using a RAM disk](https://pythonspeed.com/articles/faster-db-tests/).
 
 <recommended-reading>
 
 - [Taming backend complexity – lessons from a decade of TDD](https://www.luontola.fi/articles/2025/taming-backend-complexity/)
 
 </recommended-reading>
-
 
 
 ## Network sockets
