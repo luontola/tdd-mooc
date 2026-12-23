@@ -77,13 +77,13 @@ Tests can then replace the untestable thing with a value object or a test double
 
 ## Test doubles
 
-If the SUT (system under test) is not a pure function and it's hard to test together with the real objects, its dependencies can be replaced with [test doubles](https://martinfowler.com/bliki/TestDouble.html). The dependencies can be provided as method or constructor arguments (aka dependency injection).
+If the SUT (system under test) is not a pure function, and it's hard to test together with the real objects, its dependencies can be replaced with [test doubles](https://martinfowler.com/bliki/TestDouble.html). The dependencies can be provided as method or constructor arguments (aka dependency injection).
 
 There are five main categories of test doubles:
 
 - **Dummy** is a placeholder to make the code compile, but doesn't affect the SUT.
 - **Stub** returns data to the SUT e.g. using hard-coded method return values.
-- **Spy** records how the SUT calls the spy, so that the test can afterwards assert on the recorded data.
+- **Spy** records how the SUT calls the spy, so that the test can afterward assert on the recorded data.
 - **Mock** contains pre-recorded expectations on how the SUT should call it, and will itself automatically verify the expectations. Requires a mocking framework.
 - **Fake** is a simplified implementation of a dependency, not appropriate for production use, e.g. persistence layer based on a hashmap.
 
@@ -117,7 +117,7 @@ When using mock objects, it's important to understand the object-oriented style 
 
 ## Singletons
 
-[Singleton](https://en.wikipedia.org/wiki/Singleton_pattern) is an anti-pattern. It is the object-oriented equivalent of a global variable. Instead, [just create one](http://www.butunclebob.com/ArticleS.UncleBob.SingletonVsJustCreateOne).
+[Singleton](https://en.wikipedia.org/wiki/Singleton_pattern) is an antipattern. It is the object-oriented equivalent of a global variable. Instead, [just create one](http://www.butunclebob.com/ArticleS.UncleBob.SingletonVsJustCreateOne).
 
 <recommended-reading>
 
@@ -186,16 +186,16 @@ Database tests can also be made faster by [disabling fsync or using a RAM disk](
 
 Network socket port numbers are a global variable at the operating system level.
 
-If using a shared [continuous integration](https://martinfowler.com/articles/continuousIntegration.html) server, there can be many builds running on the same machine and they compete for the same port numbers. Even when running tests locally, you will typically have an application instance for manual testing running at the same time as the automated tests. The local development instance may use hard-coded ports, but the tests should allocate a random free port for the database and web server.
+If using a shared [continuous integration](https://martinfowler.com/articles/continuousIntegration.html) server, there can be many builds running on the same machine, and they compete for the same port numbers. Even when running tests locally, you will typically have an application instance for manual testing running at the same time as the automated tests. The local development instance may use hard-coded ports, but the tests should allocate a random free port for the database and web server.
 
 Most servers you can bind to listen on port 0 and the operating system will assign it an unused port number. After the server has started, you can find out what port was assigned to it and use that in the tests. [`docker compose port`](https://docs.docker.com/compose/reference/port/) is handy for that. The other approach is to programmatically bind a socket to port 0, check what port number was assigned, close the socket, and then use that port number for starting the actual server - a port collision should be unlikely.
 
-P.S. Docker by default binds to network interface 0.0.0.0 and it [bypasses the firewall](https://github.com/moby/moby/issues/22054), so your development servers will be *publicly accessible even if your firewall is configured to block all incoming connections*. Always bind explicitly to 127.0.0.1 when publishing container ports to the host.
+P.S. Docker by default binds to network interface 0.0.0.0, and it [bypasses the firewall](https://github.com/moby/moby/issues/22054), so your development servers will be *publicly accessible even if your firewall is configured to block all incoming connections*. Always bind explicitly to 127.0.0.1 when publishing container ports to the host.
 
 
 ## Time
 
-Time is a global variable which is ever changing (hopefully monotonically increasing).
+Time is a global variable which is ever-changing (hopefully monotonically increasing).
 
 Code which reads the current time (e.g. using `new Date()`) is inherently untestable. Instead, pass in the current time as a method parameter, or inject a [clock](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/time/Clock.html) which can be replaced with a [fake clock](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/time/Clock.html#fixed(java.time.Instant,java.time.ZoneId)) in tests.
 
@@ -210,7 +210,7 @@ Minimize the amount of code that needs to be thread-safe. Use [concurrency abstr
 
 Don't use `sleep()` in tests. The sleep time is either too long, making the tests slower, or too short, making them [flaky](https://semaphoreci.com/community/tutorials/how-to-deal-with-and-eliminate-flaky-tests) (i.e. they fail randomly). Instead, react to events or use polling.
 
-Concurrency artifacts such as [CountDownLatch](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/concurrent/CountDownLatch.html) and [CyclicBarrier](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/concurrent/CyclicBarrier.html) are useful for unit testing concurrent code. With them you can make thread 1 wait at point A, until thread 2 has arrived at point B.
+Concurrency artifacts such as [CountDownLatch](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/concurrent/CountDownLatch.html) and [CyclicBarrier](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/concurrent/CyclicBarrier.html) are useful for unit testing concurrent code. With them, you can make thread 1 wait at point A, until thread 2 has arrived at point B.
 
 [Testing cannot prove](https://www.goodreads.com/quotes/506689-program-testing-can-be-used-to-show-the-presence-of) that code is thread-safe, but together with code review, you can get quite far by writing a test which executes lots of tasks in parallel and then asserts invariants about what the tasks did. For example, each write happened exactly once, each task saw a consistent view of the state, tasks could read their own writes, and so on.
 

@@ -15,9 +15,9 @@ Getting all the various technologies working together in a new project is a big 
 
 The walking skeleton approach can help in this situation. The idea is to start with one end-to-end test against a system which is deployed to production(-like) environment. Then develop just the bare bones of the system, so that it'll contain the main architectural components.
 
-At start the test could just send a "hello world" message which goes through the frontend, backend, database and back again to the frontend. Focus on just getting the end-to-end test passing and putting the architectural components together. Focused unit and integration tests are best added *after* you have created the architecture, when there are less unknowns.
+At start the test could just send a "hello world" message which goes through the frontend, backend, database and back again to the frontend. Focus on just getting the end-to-end test passing and putting the architectural components together. Focused unit and integration tests are best added *after* you have created the architecture, when there are fewer unknowns.
 
-Then when the end-to-end test passes through the whole architecture, you can start fleshing out the system. As the system grows, keep improving the end-to-end test along with it. Typically it would test the happy path of an important use case which goes through the whole application.
+Then, when the end-to-end test passes through the whole architecture, you can start fleshing out the system. As the system grows, keep improving the end-to-end test along with it. Typically, it would test the happy path of an important use case which goes through the whole application.
 
 <recommended-reading>
 
@@ -45,7 +45,7 @@ Continuous Delivery may include a human decision on *when* to deploy to producti
 
 ## Testing in production
 
-When testing *before* production is topnotch and you practice Continuous Delivery, then it's possible to start testing *also* in production. This includes getting feedback from how the users are using the application, for example through [A/B testing](https://en.wikipedia.org/wiki/A/B_testing) and [conversion funnels](https://en.wikipedia.org/wiki/Purchase_funnel). Another key term is [observability](https://thenewstack.io/monitoring-and-observability-whats-the-difference-and-why-does-it-matter/) - making the internal states of the system visible.
+When testing *before* production is topnotch, and you practice Continuous Delivery, then it's possible to start testing *also* in production. This includes getting feedback from how the users are using the application, for example through [A/B testing](https://en.wikipedia.org/wiki/A/B_testing) and [conversion funnels](https://en.wikipedia.org/wiki/Purchase_funnel). Another key term is [observability](https://thenewstack.io/monitoring-and-observability-whats-the-difference-and-why-does-it-matter/) - making the internal states of the system visible.
 
 <recommended-reading>
 
@@ -73,7 +73,7 @@ After you have practiced TDD for over 10 years, and writing tests and testable c
 
 Testing and clean code need to be ingrained in your nature, so that you have the *discipline* to always come back to clean up the code and write tests for it. You need to have done your [10 000 hours](https://norvig.com/21-days.html) to know what test-driven good code looks like, how to write testable code, and what tests are needed to test-drive a piece of code. The end result should look indistinguishable from whether it was written test-first or test-last.
 
-**Spike and stabilize:** Write some experimental code to see if a thing could work. Cutting corners is okay. Test coverage might be lacking. Leave behind TODOs about things that are not of production quality. If the experiment doesn't work, the code can be thrown away. If the code proves useful, *then* you write the tests for it afterwards and refactor the code up to production quality. Looking at the end result, nobody should be able to tell that the code was *not* test-driven.
+**Spike and stabilize:** Write some experimental code to see if a thing could work. Cutting corners is okay. Test coverage might be lacking. Leave behind TODOs about things that are not of production quality. If the experiment doesn't work, the code can be thrown away. If the code proves useful, *then* you write the tests for it afterward and refactor the code up to production quality. Looking at the end result, nobody should be able to tell that the code was *not* test-driven.
 
 **Ginger cake:** The story behind the name is about a granny's recipe box. There is a recipe for chocolate cake, listing all the ingredients and instructions. Later in the box there is also a recipe for ginger cake, which reads just "like chocolate cake, but with ginger". As a software development pattern, this can be used when you need to build a new feature which is quite similar to something you've done before - and you *know the code intimately*. Copy-paste the old code, remove unnecessary parts and customize it suit the new feature.
 

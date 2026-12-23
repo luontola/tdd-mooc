@@ -61,7 +61,7 @@ The *Don't Repeat Yourself* (DRY) principle says:
 >
 > \- Andy Hunt and Dave Thomas, The Pragmatic Programmer (1999)
 
-The alternative is to have the same thing expressed in two or more places. Then if you need to change one place, you might accidentally not remember to change the other place, leading to problems.
+The alternative is to have the same thing expressed in two or more places. Then, if you need to change one place, you might accidentally not remember to change the other place, leading to problems.
 
 A common case of duplicated knowledge is similar code in two or more places. If the places are *almost* similar, first try to refactor them to be exactly the same code, after which it's easier to extract the common code to a shared function.
 
@@ -161,7 +161,7 @@ Keep in mind that each refactoring can be done in two directions: If you inline 
 
 To do a refactoring with far-reaching consequences, you have two options:
 
-* **One big change:** Carefully analyze the whole codebase to figure out every place that must be changed, and then change all those places at the same time. It may take hours to read the codebase and you could still miss some side-effect. When tests break after your changes, the problem could be anywhere in the codebase.
+* **One big change:** Carefully analyze the whole codebase to figure out every place that must be changed, and then change all those places at the same time. It may take hours to read the codebase, and you could still miss some side effect. When tests break after your changes, the problem could be anywhere in the codebase.
 * **Many small changes:** Plan a series of changes, each of which can be proven through local reasoning to not change behavior. Start the refactoring from one place and propagate it in tiny increments by making mechanical changes which require very little thinking. There could be 10 or 100 times more steps, but each of them takes just a couple seconds. When tests break after your changes, the problem should be near the line you changed 5 seconds ago.
 
 Many small changes is faster than one big change.

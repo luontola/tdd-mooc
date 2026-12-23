@@ -162,7 +162,7 @@ the code mechanically, without having to understand the code, is valuable.
 
 You may clone the project template <https://github.com/luontola/tdd-mooc-webapp> to get started, but fundamentally the tool choices are up to you. *Any programming language is okay.*
 
-The assignment is to *write a To-Do List app using TDD.* It needs to have a [SPA](https://developer.mozilla.org/en-US/docs/Glossary/SPA) web user interface, an API backend and a database.
+The assignment is to *write a To-Do List app using TDD.* It needs to have an [SPA](https://developer.mozilla.org/en-US/docs/Glossary/SPA) web user interface, an API backend and a database.
 
 Only a few basic features are needed: add a to-do item, rename a to-do item, mark a to-do item completed, archive all completed to-do items. Authentication is not needed.
 
@@ -185,7 +185,7 @@ Start the app's development using the [walking skeleton](/5-advanced#walking-ske
 
 * <dfn data-title="...assuming a professional developer with good design skills">Minimum</dfn>: 10 hours
 * <dfn data-title="...based on past student submissions">Average</dfn>: 32 hours
-* Much of the effort is in setting up the infrastructure, and that becomes the faster the more old full-stack projects you have from where to copy-paste snippets.
+* Much of the effort is in setting up the infrastructure, and that becomes the faster, the more old full-stack projects you have from where to copy-paste snippets.
 
 ##### (No reference solution available)
 

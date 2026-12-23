@@ -46,7 +46,7 @@ When submitting there, you will need to provide a link to a GitHub repository wi
 
 For the *last exercise*, you will need to also create a *screen recording video* of when you do the exercise. It's kind of like the final exam of the course. You will not be rated based on how well you use TDD, but only whether you use [TDD](/1-tdd/#what-is-tdd) or not (pass/fail).
 
-The recordings may be used for research purposes to improve the course, to see how well this course manages to teach people TDD. If some of you would volunteer to record *all* of their exercises, that would be interesting research material as well.
+The recordings may be used for research purposes to improve the course, to see how well this course manages to teach people TDD. If some of you volunteered to record *all* of their exercises, that would be interesting research material as well.
 
 It's [quite easy](https://obsproject.com/kb/quick-start-guide) to do screen recording with [OBS Studio](https://obsproject.com/) - all the kids on Twitch can do it, and so can you. You can upload the videos to a video streaming service of your choice.
 

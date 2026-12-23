@@ -15,7 +15,7 @@ Sometime in the 1970s, the 12-year-old [Kent Beck](https://en.wikipedia.org/wiki
 
 Some things that should not have been forgotten were lost. And for two decades, the technique passed out of all knowledge. Until, when chance came, it was rediscovered.
 
-Fast forward to 1990s. Kent Beck had followed in his father's footsteps and was now a software consultant. He had written the first unit testing framework in the xUnit family, SUnit for Smalltalk. It was then that Kent remembered the book he had read as a kid. *"If I took this type-the-output-tape-first schema seriously, then I would write the test before I had the code."*
+Fast-forward to 1990s. Kent Beck had followed in his father's footsteps and was now a software consultant. He had written the first unit testing framework in the xUnit family, SUnit for Smalltalk. It was then that Kent remembered the book he had read as a kid. *"If I took this type-the-output-tape-first schema seriously, then I would write the test before I had the code."*
 
 He thought the idea was stupid, so he had to try it.
 
@@ -108,7 +108,7 @@ It is called _triangulation_ when we write tests to expose the deficiencies of s
 
 To stay focused on the current test and phase, it's helpful to maintain a [test list](https://twitter.com/ursenzler/status/1433096612088356866/photo/2) (on paper, a text file or as TODO comments in tests).
 
-Whenever you come up with an idea for a new test (e.g. a new feature or an edge case that needs to be covered), add it to your test list. Likewise for things that need refactoring. Then when you are done with the current feature, you can go through the list and handle them.
+Whenever you come up with an idea for a new test (e.g. a new feature or an edge case that needs to be covered), add it to your test list. Likewise for things that need refactoring. Then, when you are done with the current feature, you can go through the list and handle them.
 
 
 ## What it looks like
