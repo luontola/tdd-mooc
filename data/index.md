@@ -18,7 +18,7 @@ This course should help you get over the initial hurdle of getting started with 
 
 *TDD saves time.* You'll waste no time finding out whether your code works, since the computer will check it for you in under a second. Since you'll be running your tests many times per minute, you'll find out immediately if your change broke something. You won't waste time debugging, because it will be faster to undo your most recent change and try again.
 
-*TDD works as a feedback mechanism,* to find out sooner if the design you've chosen inhibits change. Then you can evaluate other designs, until you find one that lets you keep making changes quickly in the long run. Produce better software faster.
+*TDD works as a design feedback mechanism,* to find out sooner if the design you've chosen inhibits change. Then you can evaluate other designs, until you find one that lets you keep making changes quickly in the long run. Produce better software faster.
 
 *TDD teaches foundational skills that are increasingly valuable in the age of AI agents:* specifying precisely what the code should do, verifying that it actually does it, and working in small safe steps. [[1]](https://www.youtube.com/watch?v=EkH_uoybj8k)
 
