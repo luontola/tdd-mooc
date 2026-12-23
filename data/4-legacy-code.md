@@ -65,6 +65,8 @@ Write tests which just assert that the code *does what it does*. Understanding t
 
 After the code is covered with characterization tests, it can be refactored, making it easier to understand what the code does. After you understand the code, it's easier to write more descriptive tests for it and begin changing what the code does.
 
+[Approval Tests](https://approvaltests.com/) are a testing tool and technique for quickly covering legacy code with tests, assuming we can disregard other [desirable test qualities](https://testdesiderata.com/) such as readability and maintainability.
+
 <recommended-reading>
 
 - [Understanding Legacy Code with Characterization Testing](https://www.infoq.com/news/2007/03/characterization-testing/) - what is characterization testing
