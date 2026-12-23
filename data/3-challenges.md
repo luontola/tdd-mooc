@@ -149,7 +149,7 @@ The database is a global variable which persists between test executions.
 
 Database tests have multiple concerns and tradeoffs:
 - Test data management: setting up the state before a test, and cleaning it up
-- Speed: databases are slower than keeping all data in memory
+- Speed: how long it takes to run the tests
 - Confidence: how well the tests represent real use (often a tradeoff with speed)
 - Isolation: avoiding side effects between tests, both serially and in parallel
 
