@@ -172,7 +172,7 @@ You just saved 5+ years of experimenting.
 
 <recommended-reading>
 
-- [Taming backend complexity: lessons from a decade of TDD](https://nitor.com/en/articles/taming-backend-complexity-lessons-from-a-decade-of-tdd)
+- [Taming backend complexity – lessons from a decade of TDD](https://www.luontola.fi/articles/2025/taming-backend-complexity/)
 
 </recommended-reading>
 
@@ -245,7 +245,7 @@ Asserting the presence/absence of a CSS class is useful for testing logic that i
 
 <recommended-reading>
 
-- [Testing the untestable: 4 practical techniques for unit testing web user interfaces](https://nitor.com/en/articles/testing-the-untestable-4-practical-techniques-for-unit-testing-web-user)
+- [Unit testing web UIs – four practical techniques for testing the untestable](https://www.luontola.fi/articles/2025/unit-testing-web-user-interfaces/)
 
 </recommended-reading>
 
