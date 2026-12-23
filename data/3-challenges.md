@@ -262,6 +262,8 @@ Prefer selecting elements based on the visible text on the button/link/label; it
 
 Have only a few end-to-end tests. They are slow and flaky. Prefer unit tests. Set a hard limit for how many end-to-end tests the whole application may have (≤10 for even big apps) and stick to it. End-to-end tests should only check that things are wired together, not behavioral correctness. Overreliance on end-to-end tests can [grind development to a halt](https://building.nubank.com/why-we-killed-our-end-to-end-test-suite/).
 
+If end-to-end testing a fully deployed application in production-like environment, extra design effort is needed for test isolation. Such tests cannot easily assume that the system has some existing data, or that it's empty. Try to find a natural data boundary: for example, if all data is tied to a user, then each test run could start by creating a new user account.
+
 <recommended-reading>
 
 - [Integrated Tests Are A Scam](https://blog.thecodewhisperer.com/permalink/integrated-tests-are-a-scam)
